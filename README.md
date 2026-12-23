@@ -18,17 +18,23 @@ site/404.html                page-not-found page
 site/photos/                 photos (hero/ for the slideshow and gallery)
 site/photos/share-card.jpg   link preview image, 1200 x 630
 site/fonts/                  Cormorant Garamond and Libre Franklin (Open Font License)
-build.mjs                    copies site/ to dist/ and fills in the web address
+build.mjs                    sizes the photos, strips photo data, fills in the web address
+package.json                 build script and its one dependency (sharp)
 vercel.json                  build settings and headers
 ```
 
 ## Replace a photo
 
-Save the new photo as a JPG under the same file name in `site/photos/hero/` and push. Slideshow photos also have a small copy in `site/photos/hero/sm/`, 320 px on the long side. Strip location data from phone photos before adding them.
+Save the new photo as a JPG under the same file name in `site/photos/hero/` and push. The build makes the thumbnail and the smaller phone and tablet copies, and strips location data from the published version.
+
+The original file stays in the repository as you uploaded it. If the repository is public, remove location data from phone photos before adding them.
 
 ## Preview on your computer
 
+Needs Node 20.9 or newer.
+
 ```
-SITE_URL=http://localhost node build.mjs
+npm install
+npm run build
 npx serve dist
 ```
